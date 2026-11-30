@@ -132,10 +132,22 @@ What we learned, including what doesn't flatter Prisma:
 
 ## Run it
 
-**You need:** Python 3.10+, ffmpeg, a Gnani API key (`GNANI_API_KEY` in `.env`), and `ANTHROPIC_API_KEY`.
+**Quickest, no API keys needed:**
 
 ```bash
-git clone https://github.com/Dupahar/Nabz.git && cd Nabz
+git clone https://github.com/Dupahar/bolo-nabz.git && cd bolo-nabz
+docker compose up --build          # then open http://localhost:8000, every demo user's PIN is 1234
+```
+
+It starts with 10 seeded demo visits: transcripts, verified quotes, scorecards, Timbre voice debriefs
+and the market-intelligence dashboard (log in as Kavita, the manager). Processing *new* recordings
+needs `GNANI_API_KEY` and `ANTHROPIC_API_KEY` in `.env` (see `.env.example`); without them a new
+upload stops with "GNANI_API_KEY is not set" and the rest of the app keeps working.
+
+**Without Docker. You need:** Python 3.10+, ffmpeg, a Gnani API key (`GNANI_API_KEY` in `.env`), and `ANTHROPIC_API_KEY`.
+
+```bash
+git clone https://github.com/Dupahar/bolo-nabz.git && cd bolo-nabz
 python -m venv .venv && .venv/Scripts/pip install -r requirements.txt   # macOS/Linux: .venv/bin/pip
 cp .env.example .env              # add GNANI_API_KEY=...
 .venv/Scripts/python -m uvicorn app.server:app --port 8000

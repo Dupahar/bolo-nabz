@@ -1,0 +1,18 @@
+# docker compose up  ->  http://localhost:8000
+# Starts with no API keys: the 10 seeded demo visits, dashboards and voice debriefs all work.
+# Every demo user's PIN is 1234 (a private copy of the config inside the container).
+# To process new recordings, put GNANI_API_KEY and ANTHROPIC_API_KEY in .env (see .env.example).
+services:
+  nabz:
+    build: .
+    ports:
+      - "8000:8080"
+    environment:
+      NABZ_DEMO_PIN: "1234"
+      GNANI_API_KEY: ${GNANI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes:
+      - nabz-data:/data
+
+volumes:
+  nabz-data:
